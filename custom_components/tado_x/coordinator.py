@@ -353,6 +353,9 @@ class TadoXDataUpdateCoordinator(DataUpdateCoordinator[TadoXData]):
                 other_room_name = None
                 device_type = device_data.get("type", "")
 
+                if device_type == "TR04":
+                    _LOGGER.warning("RAW TR04 DEVICE DATA: %s", device_data)
+
                 # If device has a room association from API, use it
                 if other_room_id and other_room_id in data.rooms:
                     other_room_name = data.rooms[other_room_id].name
